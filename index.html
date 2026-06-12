@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="theme-color" content="#1B4332"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="MetaCog"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="application-name" content="MetaCog"/>
+<title>MetaCog — EFL Pioneer Schools</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green-deep: #1B4332;
+  --green-mid:  #2D6A4F;
+  --green-soft: #40916C;
+  --green-light:#74C69D;
+  --gold:       #D4A017;
+  --gold-light: #F2CC6B;
+  --cream:      #F8F5EE;
+  --white:      #FFFFFF;
+  --gray-100:   #F3F4F6;
+  --gray-200:   #E5E7EB;
+  --gray-400:   #9CA3AF;
+  --gray-600:   #4B5563;
+  --gray-800:   #1F2937;
+  --red:        #DC2626;
+  --red-soft:   #FEE2E2;
+  --blue:       #1D4ED8;
+  --blue-soft:  #DBEAFE;
+  --radius:     14px;
+  --radius-sm:  8px;
+  --shadow:     0 4px 24px rgba(27,67,50,0.10);
+  --shadow-lg:  0 8px 40px rgba(27,67,50,0.16);
+  --font-ar:    'Tajawal', sans-serif;
+  --font-en:    'Inter', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-en);
+  background: var(--cream);
+  color: var(--gray-800);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SPLASH ── */
+#splash {
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--green-deep);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px;
+  transition: opacity 0.5s ease;
+}
+#splash .logo-mark {
+  width: 80px; height: 80px;
+  background: var(--gold);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+}
+#splash h1 {
+  font-family: var(--font-en);
+  font-size: 2rem; font-weight: 700;
+  color: var(--white); letter-spacing: -0.5px;
+}
+#splash p {
+  font-family: var(--font-ar);
+  font-size: 1rem; color: var(--green-light);
+  text-align: center;
+}
+#splash .loader {
+  width: 48px; height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px; margin-top: 24px;
+  overflow: hidden;
+}
+#splash .loader::after {
+  content: '';
+  display: block; height: 100%;
+  width: 40%; background: var(--gold);
+  border-radius: 2px;
+  animation: load 1.4s ease-in-out infinite;
+}
+@keyframes load {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+/* ── AUTH SCREEN ── */
+#auth-screen {
+  display: none;
+  min-height: 100vh;
+  align-items: center; justify-content: center;
+  padding: 24px;
+  background: var(--green-deep);
+}
+.auth-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 36px 28px;
+  width: 100%; max-width: 400px;
+  box-shadow: var(--shadow-lg);
+}
+.auth-card .brand {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px;
+}
+.auth-card .brand-icon {
+  width: 44px; height: 44px;
+  background: var(--green-deep);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.auth-card .brand-text h2 {
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--green-deep);
+}
+.auth-card .brand-text p {
+  font-family: var(--font-ar);
+  font-size: 0.78rem; color: var(--gray-400);
+}
+.role-tabs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 24px;
+}
+.role-tab {
+  padding: 12px; border-radius: var(--radius-sm);
+  border: 2px solid var(--gray-200);
+  background: transparent;
+  cursor: pointer; text-align: center;
+  transition: all 0.2s;
+}
+.role-tab.active {
+  border-color: var(--green-mid);
+  background: rgba(45,106,79,0.07);
+}
+.role-tab .role-icon { font-size: 22px; margin-bottom: 4px; }
+.role-tab .role-label { font-size: 0.8rem; font-weight: 600; color: var(--green-deep); }
+.role-tab .role-label-ar {
+  font-family: var(--font-ar);
+  font-size: 0.72rem; color: var(--gray-400);
+}
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 0.8rem;
+  font-weight: 600; color: var(--gray-600);
+  margin-bottom: 6px;
+}
+.form-group input, .form-group select {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem; font-family: var(--font-en);
+  outline: none; transition: border 0.2s;
+  background: var(--white);
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--green-soft);
+}
+.btn-primary {
+  width: 100%; padding: 13px;
+  background: var(--green-deep);
+  color: var(--white); border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: background 0.2s;
+  font-family: var(--font-en);
+}
+.btn-primary:hover { background: var(--green-mid); }
+
+/* ── MAIN APP ── */
+#app { display: none; flex-direction: column; min-height: 100vh; }
+
+/* Top Bar */
+.topbar {
+  background: var(--green-deep);
+  padding: 14px 20px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.topbar-icon {
+  width: 34px; height: 34px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.topbar-title { color: var(--white); font-weight: 700; font-size: 1rem; }
+.topbar-subtitle {
+  font-family: var(--font-ar);
+  color: var(--green-light); font-size: 0.7rem;
+}
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+.user-badge {
+  background: rgba(255,255,255,0.12);
+  border-radius: 20px; padding: 5px 10px;
+  color: var(--white); font-size: 0.75rem; font-weight: 500;
+  display: flex; align-items: center; gap: 5px;
+}
+.logout-btn {
+  background: rgba(255,255,255,0.1);
+  border: none; border-radius: 6px;
+  color: var(--white); font-size: 18px;
+  width: 32px; height: 32px;
+  cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+}
+
+/* Content area */
+.content { flex: 1; padding: 20px 16px 90px; }
+
+/* Section Header */
+.section-header { margin-bottom: 20px; }
+.section-header h2 {
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--green-deep);
+}
+.section-header p {
+  font-family: var(--font-ar);
+  font-size: 0.85rem; color: var(--gray-400);
+  margin-top: 2px;
+}
+
+/* Dashboard grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 20px;
+}
+.dash-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 2px solid transparent;
+  position: relative; overflow: hidden;
+}
+.dash-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.dash-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+}
+.dash-card.green::before { background: var(--green-soft); }
+.dash-card.gold::before  { background: var(--gold); }
+.dash-card.blue::before  { background: var(--blue); }
+.dash-card.red::before   { background: var(--red); }
+.dash-card.purple::before { background: #7C3AED; }
+
+.dash-card-icon { font-size: 26px; margin-bottom: 8px; }
+.dash-card-title {
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--green-deep); line-height: 1.3;
+}
+.dash-card-ar {
+  font-family: var(--font-ar);
+  font-size: 0.72rem; color: var(--gray-400);
+  margin-top: 2px;
+}
+.dash-card-count {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--gray-100);
+  border-radius: 10px; padding: 2px 7px;
+  font-size: 0.7rem; font-weight: 700;
+  color: var(--gray-600);
+}
+
+/* ── SCREENS ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── LEARNING JOURNAL ── */
+.phase-tabs {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px; margin-bottom: 20px;
+}
+.phase-tab {
+  padding: 10px 6px; border-radius: var(--radius-sm);
+  border: 2px solid var(--gray-200);
+  background: var(--white);
+  cursor: pointer; text-align: center;
+  transition: all 0.2s;
+}
+.phase-tab.active {
+  border-color: var(--green-mid);
+  background: var(--green-deep);
+  color: var(--white);
+}
+.phase-tab .p-icon { font-size: 18px; margin-bottom: 3px; }
+.phase-tab .p-label { font-size: 0.7rem; font-weight: 600; }
+.phase-tab .p-label-ar {
+  font-family: var(--font-ar);
+  font-size: 0.65rem; opacity: 0.7;
+}
+
+.journal-form { background: var(--white); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.journal-form h3 { font-size: 0.95rem; font-weight: 700; color: var(--green-deep); margin-bottom: 4px; }
+.journal-form .form-ar { font-family: var(--font-ar); font-size: 0.8rem; color: var(--gray-400); margin-bottom: 14px; }
+
+.question-block { margin-bottom: 14px; }
+.question-block label {
+  display: block; font-size: 0.82rem;
+  font-weight: 600; color: var(--gray-700);
+  margin-bottom: 4px;
+}
+.question-block .q-ar {
+  font-family: var(--font-ar);
+  font-size: 0.75rem; color: var(--gray-400);
+  margin-bottom: 5px;
+}
+.question-block textarea {
+  width: 100%; padding: 10px 12px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem; font-family: var(--font-en);
+  resize: vertical; min-height: 70px;
+  outline: none; transition: border 0.2s;
+  color: var(--gray-800);
+}
+.question-block textarea:focus { border-color: var(--green-soft); }
+
+.confidence-row {
+  display: flex; gap: 8px; margin-top: 5px;
+}
+.conf-btn {
+  flex: 1; padding: 8px 4px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--white); cursor: pointer;
+  font-size: 0.78rem; font-weight: 600;
+  transition: all 0.15s; text-align: center;
+}
+.conf-btn.selected-1 { border-color: #DC2626; background: #FEE2E2; color: #DC2626; }
+.conf-btn.selected-2 { border-color: #D97706; background: #FEF3C7; color: #D97706; }
+.conf-btn.selected-3 { border-color: #2563EB; background: #DBEAFE; color: #2563EB; }
+.conf-btn.selected-4 { border-color: #16A34A; background: #DCFCE7; color: #16A34A; }
+.conf-btn.selected-5 { border-color: #7C3AED; background: #EDE9FE; color: #7C3AED; }
+
+.btn-save {
+  width: 100%; padding: 12px;
+  background: var(--green-deep);
+  color: var(--white); border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; margin-top: 14px;
+  display: flex; align-items: center;
+  justify-content: center; gap: 6px;
+  transition: background 0.2s;
+}
+.btn-save:hover { background: var(--green-mid); }
+
+.entries-list { margin-top: 20px; }
+.entry-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 14px; box-shadow: var(--shadow);
+  margin-bottom: 10px; border-left: 4px solid var(--green-soft);
+}
+.entry-card .entry-meta {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 8px;
+}
+.entry-card .entry-date { font-size: 0.72rem; color: var(--gray-400); }
+.entry-card .entry-phase {
+  font-size: 0.7rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 10px;
+  background: var(--gray-100); color: var(--green-deep);
+}
+.entry-card .entry-preview { font-size: 0.82rem; color: var(--gray-600); line-height: 1.5; }
+.entry-card .entry-conf {
+  margin-top: 8px; font-size: 0.75rem;
+  color: var(--gray-400); font-weight: 500;
+}
+
+/* ── CHECKLIST ── */
+.checklist-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow); margin-bottom: 12px;
+}
+.checklist-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--green-deep); }
+.checklist-card .ch-ar { font-family: var(--font-ar); font-size: 0.78rem; color: var(--gray-400); margin-bottom: 14px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--gray-100);
+}
+.check-item:last-child { border-bottom: none; }
+.check-item input[type=checkbox] {
+  width: 20px; height: 20px; flex-shrink: 0;
+  accent-color: var(--green-mid); margin-top: 1px; cursor: pointer;
+}
+.check-item .ci-text { flex: 1; }
+.check-item .ci-en { font-size: 0.85rem; color: var(--gray-800); font-weight: 500; }
+.check-item .ci-ar { font-family: var(--font-ar); font-size: 0.78rem; color: var(--gray-400); margin-top: 2px; }
+.progress-bar-wrap {
+  background: var(--gray-100); border-radius: 4px;
+  height: 8px; margin: 14px 0 4px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; background: var(--green-soft);
+  border-radius: 4px; transition: width 0.3s;
+}
+.progress-label { font-size: 0.75rem; color: var(--gray-400); text-align: right; }
+
+/* ── EXIT TICKET ── */
+.ticket-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow); margin-bottom: 12px;
+}
+.ticket-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--green-deep); margin-bottom: 3px; }
+.ticket-card .t-ar { font-family: var(--font-ar); font-size: 0.78rem; color: var(--gray-400); margin-bottom: 14px; }
+.fill-blank {
+  background: var(--gray-100); border-radius: var(--radius-sm);
+  padding: 12px 14px; margin-bottom: 10px;
+  font-size: 0.85rem; color: var(--gray-600); line-height: 1.7;
+}
+.fill-blank span { font-family: var(--font-ar); font-size: 0.78rem; display: block; color: var(--gray-400); margin-top: 4px; }
+.fill-blank input {
+  display: block; width: 100%; margin-top: 6px;
+  padding: 8px 10px; border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm); font-size: 0.88rem;
+  outline: none; transition: border 0.2s;
+  font-family: var(--font-en); background: var(--white);
+}
+.fill-blank input:focus { border-color: var(--green-soft); }
+
+.past-tickets { margin-top: 20px; }
+.past-ticket-item {
+  background: var(--white); border-radius: var(--radius);
+  padding: 12px 14px; box-shadow: var(--shadow);
+  margin-bottom: 8px; border-left: 4px solid var(--gold);
+  cursor: pointer;
+}
+.pti-header { display: flex; justify-content: space-between; }
+.pti-date { font-size: 0.72rem; color: var(--gray-400); }
+.pti-lesson { font-size: 0.82rem; font-weight: 600; color: var(--green-deep); margin-top: 3px; }
+
+/* ── AI PARTNER ── */
+.ai-chat {
+  display: flex; flex-direction: column;
+  height: calc(100vh - 220px);
+  min-height: 400px;
+}
+.ai-messages {
+  flex: 1; overflow-y: auto;
+  padding: 10px 0; display: flex;
+  flex-direction: column; gap: 12px;
+}
+.ai-msg {
+  max-width: 85%; padding: 12px 14px;
+  border-radius: 16px; font-size: 0.85rem;
+  line-height: 1.6;
+}
+.ai-msg.bot {
+  align-self: flex-start;
+  background: var(--white);
+  border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow);
+  color: var(--gray-800);
+}
+.ai-msg.bot .bot-label {
+  font-size: 0.68rem; font-weight: 700;
+  color: var(--green-soft); margin-bottom: 4px;
+  display: flex; align-items: center; gap-4px;
+}
+.ai-msg.user {
+  align-self: flex-end;
+  background: var(--green-deep);
+  border-bottom-right-radius: 4px;
+  color: var(--white);
+}
+.ai-msg.loading .dot {
+  display: inline-block; width: 6px; height: 6px;
+  background: var(--gray-400); border-radius: 50%;
+  margin: 0 2px;
+  animation: bounce 1.2s infinite;
+}
+.ai-msg.loading .dot:nth-child(2) { animation-delay: 0.2s; }
+.ai-msg.loading .dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+.ai-input-row {
+  display: flex; gap: 8px; padding-top: 10px;
+  border-top: 1px solid var(--gray-200);
+}
+.ai-input-row input {
+  flex: 1; padding: 11px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 24px; font-size: 0.88rem;
+  outline: none; transition: border 0.2s;
+  font-family: var(--font-en);
+  background: var(--white);
+}
+.ai-input-row input:focus { border-color: var(--green-soft); }
+.ai-send-btn {
+  width: 42px; height: 42px;
+  background: var(--green-deep); border: none;
+  border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--white);
+  transition: background 0.2s; flex-shrink: 0;
+}
+.ai-send-btn:hover { background: var(--green-mid); }
+.prompt-chips {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  padding-bottom: 8px;
+}
+.chip {
+  padding: 5px 10px; border-radius: 14px;
+  background: var(--gray-100); border: none;
+  font-size: 0.72rem; color: var(--gray-600);
+  cursor: pointer; font-family: var(--font-en);
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.chip:hover { background: var(--green-light); color: var(--green-deep); }
+
+/* ── ERROR AUTOPSY ── */
+.autopsy-form {
+  background: var(--white); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow);
+}
+.autopsy-form h3 { font-size: 0.95rem; font-weight: 700; color: var(--green-deep); }
+.autopsy-form .a-ar { font-family: var(--font-ar); font-size: 0.78rem; color: var(--gray-400); margin-bottom: 14px; }
+.error-categories {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 14px;
+}
+.err-cat {
+  padding: 10px; border-radius: var(--radius-sm);
+  border: 2px solid var(--gray-200);
+  background: var(--white); cursor: pointer;
+  text-align: center; transition: all 0.15s;
+}
+.err-cat.selected { border-color: var(--red); background: var(--red-soft); }
+.err-cat .ec-icon { font-size: 20px; margin-bottom: 4px; }
+.err-cat .ec-label { font-size: 0.75rem; font-weight: 600; color: var(--gray-700); }
+.err-cat .ec-ar { font-family: var(--font-ar); font-size: 0.68rem; color: var(--gray-400); }
+
+.portfolio-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-top: 16px;
+}
+.portfolio-item {
+  background: var(--white); border-radius: var(--radius);
+  padding: 14px; box-shadow: var(--shadow);
+  cursor: pointer; position: relative;
+}
+.pi-label {
+  font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 6px;
+}
+.pi-label.best { color: var(--green-soft); }
+.pi-label.worst { color: var(--red); }
+.pi-title { font-size: 0.82rem; font-weight: 600; color: var(--gray-800); }
+.pi-date { font-size: 0.7rem; color: var(--gray-400); margin-top: 3px; }
+.pi-badge {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 16px;
+}
+
+/* ── TEACHER VIEW ── */
+.teacher-stats {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px; margin-bottom: 16px;
+}
+.stat-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 14px 10px; box-shadow: var(--shadow);
+  text-align: center;
+}
+.stat-card .stat-num {
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--green-deep); line-height: 1;
+}
+.stat-card .stat-label { font-size: 0.65rem; color: var(--gray-400); margin-top: 3px; }
+.stat-card .stat-ar { font-family: var(--font-ar); font-size: 0.62rem; color: var(--gray-400); }
+
+.student-row {
+  background: var(--white); border-radius: var(--radius);
+  padding: 12px 14px; box-shadow: var(--shadow);
+  margin-bottom: 8px; display: flex;
+  align-items: center; gap: 12px;
+  cursor: pointer; transition: box-shadow 0.15s;
+}
+.student-row:hover { box-shadow: var(--shadow-lg); }
+.student-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--green-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; font-weight: 700; color: var(--white);
+  flex-shrink: 0;
+}
+.student-info { flex: 1; }
+.student-info .s-name { font-size: 0.88rem; font-weight: 600; color: var(--gray-800); }
+.student-info .s-level {
+  font-size: 0.72rem; color: var(--gray-400);
+  font-family: var(--font-ar);
+}
+.student-srl {
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 3px;
+}
+.srl-badge {
+  font-size: 0.68rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 10px;
+}
+.srl-badge.high { background: #DCFCE7; color: #16A34A; }
+.srl-badge.mid  { background: #FEF3C7; color: #D97706; }
+.srl-badge.low  { background: var(--red-soft); color: var(--red); }
+.srl-entries { font-size: 0.68rem; color: var(--gray-400); }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--white);
+  border-top: 1px solid var(--gray-200);
+  display: flex; padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+  z-index: 100;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 3px;
+  padding: 6px 4px; cursor: pointer;
+  background: transparent; border: none;
+  transition: opacity 0.15s;
+}
+.nav-item .n-icon { font-size: 22px; }
+.nav-item .n-label { font-size: 0.6rem; font-weight: 600; color: var(--gray-400); }
+.nav-item.active .n-label { color: var(--green-deep); }
+.nav-item.active .n-icon { filter: none; }
+.nav-dot {
+  width: 4px; height: 4px; border-radius: 2px;
+  background: var(--green-soft); margin-top: 1px;
+  opacity: 0;
+}
+.nav-item.active .nav-dot { opacity: 1; }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 90px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--green-deep); color: var(--white);
+  padding: 10px 20px; border-radius: 20px;
+  font-size: 0.85rem; font-weight: 500;
+  opacity: 0; transition: all 0.3s;
+  pointer-events: none; z-index: 500;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: flex-end;
+  justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-sheet {
+  background: var(--white); border-radius: 20px 20px 0 0;
+  padding: 20px; width: 100%; max-width: 500px;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+  max-height: 80vh; overflow-y: auto;
+}
+.modal-overlay.open .modal-sheet { transform: translateY(0); }
+.modal-handle {
+  width: 36px; height: 4px;
+  background: var(--gray-200); border-radius: 2px;
+  margin: 0 auto 16px;
+}
+.modal-title { font-size: 1rem; font-weight: 700; color: var(--green-deep); margin-bottom: 4px; }
+.modal-ar { font-family: var(--font-ar); font-size: 0.8rem; color: var(--gray-400); margin-bottom: 16px; }
+
+/* utils */
+.mt-4 { margin-top: 4px; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mb-12 { margin-bottom: 12px; }
+.text-gold { color: var(--gold); }
+.text-green { color: var(--green-deep); }
+.font-ar { font-family: var(--font-ar); }
+.divider { height: 1px; background: var(--gray-200); margin: 16px 0; }
+.empty-state {
+  text-align: center; padding: 32px 20px;
+  color: var(--gray-400);
+}
+.empty-state .e-icon { font-size: 40px; margin-bottom: 8px; }
+.empty-state p { font-size: 0.85rem; }
+.empty-state .e-ar { font-family: var(--font-ar); font-size: 0.8rem; margin-top: 4px; }
+
+@media (min-width: 500px) {
+  .content { max-width: 500px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="logo-mark">🧠</div>
+  <h1>MetaCog</h1>
+  <p>مرافق التفكير الذاتي للمتعلم</p>
+  <p style="font-size:0.78rem;color:rgba(116,198,157,0.7)">EFL Pioneer Schools · Morocco</p>
+  <div class="loader"></div>
+</div>
+
+<!-- AUTH -->
+<div id="auth-screen" style="display:none">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div class="brand-text">
+        <h2>MetaCog</h2>
+        <p>مرافق التفكير الذاتي</p>
+      </div>
+    </div>
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="selectRole('student')" id="tab-student">
+        <div class="role-icon">🎓</div>
+        <div class="role-label">Student</div>
+        <div class="role-label-ar">طالب</div>
+      </button>
+      <button class="role-tab" onclick="selectRole('teacher')" id="tab-teacher">
+        <div class="role-icon">👩‍🏫</div>
+        <div class="role-label">Teacher</div>
+        <div class="role-label-ar">أستاذ/ة</div>
+      </button>
+    </div>
+    <div class="form-group">
+      <label>Full Name / الاسم الكامل</label>
+      <input type="text" id="auth-name" placeholder="e.g. Youssef El Mansouri"/>
+    </div>
+    <div class="form-group" id="level-group">
+      <label>Level / المستوى</label>
+      <select id="auth-level">
+        <option value="">Select level...</option>
+        <option>1ère Bac — Sciences</option>
+        <option>1ère Bac — Lettres</option>
+        <option>2ème Bac — Sciences</option>
+        <option>2ème Bac — Lettres</option>
+        <option>Tronc Commun</option>
+        <option>3ème Collège</option>
+      </select>
+    </div>
+    <div class="form-group" id="tarl-group">
+      <label>TaRL Level / مستوى التعلم</label>
+      <select id="auth-tarl">
+        <option value="">Select TaRL level...</option>
+        <option value="foundational">🔴 Foundational — أساسي</option>
+        <option value="developing">🟡 Developing — في التطور</option>
+        <option value="proficient">🟢 Proficient — متمكن</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="login()">Enter App · دخول</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-icon">🧠</div>
+      <div>
+        <div class="topbar-title">MetaCog</div>
+        <div class="topbar-subtitle" id="topbar-subtitle">مرافق التفكير الذاتي</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="user-badge" id="user-badge">👤 —</div>
+      <button class="logout-btn" onclick="logout()" title="Logout">↩</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="screen active" id="screen-home">
+      <div class="section-header">
+        <h2 id="home-greeting">Welcome 👋</h2>
+        <p id="home-sub">ما الذي تريد تتبعه اليوم؟</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-card green" onclick="navTo('journal')">
+          <div class="dash-card-icon">📓</div>
+          <div class="dash-card-title">Learning Journal</div>
+          <div class="dash-card-ar">دفتر التعلم</div>
+          <div class="dash-card-count" id="count-journal">0</div>
+        </div>
+        <div class="dash-card gold" onclick="navTo('checklist')">
+          <div class="dash-card-icon">✅</div>
+          <div class="dash-card-title">Self-Monitoring</div>
+          <div class="dash-card-ar">مراقبة الذات</div>
+          <div class="dash-card-count" id="count-check">0</div>
+        </div>
+        <div class="dash-card blue" onclick="navTo('ticket')">
+          <div class="dash-card-icon">🎫</div>
+          <div class="dash-card-title">Exit Tickets</div>
+          <div class="dash-card-ar">بطاقات الخروج</div>
+          <div class="dash-card-count" id="count-ticket">0</div>
+        </div>
+        <div class="dash-card purple" onclick="navTo('ai')">
+          <div class="dash-card-icon">🤖</div>
+          <div class="dash-card-title">AI Reflection</div>
+          <div class="dash-card-ar">رفيق التفكير</div>
+          <div class="dash-card-count">∞</div>
+        </div>
+      </div>
+      <div class="dash-card red" onclick="navTo('autopsy')" style="grid-column:span 2">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="dash-card-icon" style="font-size:32px">🔬</div>
+          <div>
+            <div class="dash-card-title" style="font-size:0.9rem">Error Autopsy & Portfolio</div>
+            <div class="dash-card-ar">تشريح الأخطاء والملف الشخصي</div>
+          </div>
+          <div class="dash-card-count" id="count-port">0</div>
+        </div>
+      </div>
+
+      <!-- Quick SRL summary -->
+      <div style="background:var(--white);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:4px" id="srl-summary">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div style="font-size:0.88rem;font-weight:700;color:var(--green-deep)">SRL Progress This Week</div>
+          <div style="font-family:var(--font-ar);font-size:0.72rem;color:var(--gray-400)">تقدم هذا الأسبوع</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+          <div>
+            <div style="font-size:1.3rem;font-weight:800;color:var(--green-deep)" id="w-before">0</div>
+            <div style="font-size:0.65rem;color:var(--gray-400)">Forethought</div>
+            <div style="font-family:var(--font-ar);font-size:0.6rem;color:var(--gray-400)">تخطيط</div>
+          </div>
+          <div>
+            <div style="font-size:1.3rem;font-weight:800;color:var(--gold)" id="w-during">0</div>
+            <div style="font-size:0.65rem;color:var(--gray-400)">Performance</div>
+            <div style="font-family:var(--font-ar);font-size:0.6rem;color:var(--gray-400)">أداء</div>
+          </div>
+          <div>
+            <div style="font-size:1.3rem;font-weight:800;color:var(--blue)" id="w-after">0</div>
+            <div style="font-size:0.65rem;color:var(--gray-400)">Reflection</div>
+            <div style="font-family:var(--font-ar);font-size:0.6rem;color:var(--gray-400)">تأمل</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL -->
+    <div class="screen" id="screen-journal">
+      <div class="section-header">
+        <h2>📓 Learning Journal</h2>
+        <p>دفتر التعلم الثلاثي المراحل</p>
+      </div>
+      <div class="phase-tabs">
+        <button class="phase-tab active" onclick="setPhase('before',this)">
+          <div class="p-icon">🎯</div>
+          <div class="p-label">Before</div>
+          <div class="p-label-ar">قبل</div>
+        </button>
+        <button class="phase-tab" onclick="setPhase('during',this)">
+          <div class="p-icon">⚙️</div>
+          <div class="p-label">During</div>
+          <div class="p-label-ar">أثناء</div>
+        </button>
+        <button class="phase-tab" onclick="setPhase('after',this)">
+          <div class="p-icon">💡</div>
+          <div class="p-label">After</div>
+          <div class="p-label-ar">بعد</div>
+        </button>
+      </div>
+
+      <!-- Before Phase -->
+      <div id="phase-before">
+        <div class="journal-form">
+          <h3>🎯 Forethought Phase</h3>
+          <div class="form-ar">مرحلة التخطيط وتحديد الأهداف</div>
+          <div class="question-block">
+            <label>Today's topic / lesson</label>
+            <div class="q-ar">موضوع أو درس اليوم</div>
+            <textarea id="j-topic" placeholder="e.g. Passive Voice, Essay Writing, Listening Comprehension..."></textarea>
+          </div>
+          <div class="question-block">
+            <label>What is my learning goal for this task?</label>
+            <div class="q-ar">ما هو هدفي من هذا الدرس؟</div>
+            <textarea id="j-goal" placeholder="I want to be able to..."></textarea>
+          </div>
+          <div class="question-block">
+            <label>What do I already know about this topic?</label>
+            <div class="q-ar">ماذا أعرف مسبقاً عن هذا الموضوع؟</div>
+            <textarea id="j-prior" placeholder="I already know..."></textarea>
+          </div>
+          <div class="question-block">
+            <label>My strategy for this task</label>
+            <div class="q-ar">الاستراتيجية التي سأستعملها</div>
+            <textarea id="j-strategy" placeholder="I will use..."></textarea>
+          </div>
+          <div class="question-block">
+            <label>My confidence level before starting (1–5)</label>
+            <div class="q-ar">مستوى ثقتي بنفسي قبل البدء</div>
+            <div class="confidence-row" id="conf-before">
+              <button class="conf-btn" onclick="setConf('before',1,this)">1 😰</button>
+              <button class="conf-btn" onclick="setConf('before',2,this)">2 😟</button>
+              <button class="conf-btn" onclick="setConf('before',3,this)">3 😐</button>
+              <button class="conf-btn" onclick="setConf('before',4,this)">4 🙂</button>
+              <button class="conf-btn" onclick="setConf('before',5,this)">5 😊</button>
+            </div>
+          </div>
+          <button class="btn-save" onclick="saveJournalEntry('before')">💾 Save Before Entry · حفظ</button>
+        </div>
+      </div>
+
+      <!-- During Phase -->
+      <div id="phase-during" style="display:none">
+        <div class="journal-form">
+          <h3>⚙️ Performance Phase</h3>
+          <div class="form-ar">مرحلة الأداء ومراقبة الذات</div>
+          <div class="question-block">
+            <label>What strategy am I using right now?</label>
+            <div class="q-ar">ما الاستراتيجية التي أستخدمها الآن؟</div>
+            <textarea id="j-using" placeholder="Right now I am..."></textarea>
+          </div>
+          <div class="question-block">
+            <label>Where am I struggling?</label>
+            <div class="q-ar">أين أجد صعوبة؟</div>
+            <textarea id="j-struggle" placeholder="I find it difficult to..."></textarea>
+          </div>
+          <div class="question-block">
+            <label>Do I need to change my approach?</label>
+            <div class="q-ar">هل أحتاج إلى تغيير نهجي؟</div>
+            <textarea id="j-change" placeholder="Yes/No — because..."></textarea>
+          </div>
+          <button class="btn-save" onclick="saveJournalEntry('during')">💾 Save During Entry · حفظ</button>
+        </div>
+      </div>
+
+      <!-- After Phase -->
+      <div id="phase-after" style="display:none">
+        <div class="journal-form">
+          <h3>💡 Self-Reflection Phase</h3>
+          <div class="form-ar">مرحلة التأمل والتقييم الذاتي</div>
+          <div class="question-block">
+            <label>Did I reach my goal?</label>
+            <div class="q-ar">هل حققت هدفي؟</div>
+            <textarea id="j-reached" placeholder="Yes/Partially/No — because..."></textarea>
+          </div>
+          <div class="question-block">
+            <label>What would I do differently next time?</label>
+            <div class="q-ar">ماذا سأفعل بشكل مختلف في المرة القادمة؟</div>
+            <textarea id="j-next" placeholder="Next time I will..."></textarea>
+          </div>
+          <div class="question-block">
+            <label>My confidence level after the task (1–5)</label>
+            <div class="q-ar">مستوى ثقتي بنفسي بعد الإنجاز</div>
+            <div class="confidence-row" id="conf-after">
+              <button class="conf-btn" onclick="setConf('after',1,this)">1 😰</button>
+              <button class="conf-btn" onclick="setConf('after',2,this)">2 😟</button>
+              <button class="conf-btn" onclick="setConf('after',3,this)">3 😐</button>
+              <button class="conf-btn" onclick="setConf('after',4,this)">4 🙂</button>
+              <button class="conf-btn" onclick="setConf('after',5,this)">5 😊</button>
+            </div>
+          </div>
+          <button class="btn-save" onclick="saveJournalEntry('after')">💾 Save Reflection · حفظ</button>
+        </div>
+      </div>
+
+      <!-- Past Entries -->
+      <div class="entries-list" id="journal-entries-list"></div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="screen" id="screen-checklist">
+      <div class="section-header">
+        <h2>✅ Self-Monitoring Checklist</h2>
+        <p>بطاقة مراقبة الذات أثناء المهمة</p>
+      </div>
+      <div class="checklist-card">
+        <h3>📖 Before & During Reading / قراءة</h3>
+        <div class="ch-ar">راجع هذه النقاط خلال مهمة القراءة</div>
+        <div id="reading-checks"></div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="reading-bar" style="width:0%"></div></div>
+        <div class="progress-label" id="reading-label">0 / 7 completed</div>
+        <button class="btn-save" onclick="saveChecklist('reading')" style="margin-top:10px">💾 Save Checklist</button>
+      </div>
+      <div class="checklist-card">
+        <h3>✍️ Writing Task / كتابة</h3>
+        <div class="ch-ar">قائمة مراجعة مهمة الكتابة</div>
+        <div id="writing-checks"></div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="writing-bar" style="width:0%"></div></div>
+        <div class="progress-label" id="writing-label">0 / 7 completed</div>
+        <button class="btn-save" onclick="saveChecklist('writing')" style="margin-top:10px">💾 Save Checklist</button>
+      </div>
+    </div>
+
+    <!-- EXIT TICKET -->
+    <div class="screen" id="screen-ticket">
+      <div class="section-header">
+        <h2>🎫 Exit Ticket</h2>
+        <p>بطاقة الخروج — ماذا تعلمت اليوم؟</p>
+      </div>
+      <div class="ticket-card">
+        <h3>Today's Reflection · تأملي اليوم</h3>
+        <div class="t-ar">أكمل الجمل التالية في نهاية الحصة</div>
+        <div class="fill-blank">
+          <b>Today I learned...</b>
+          <span>اليوم تعلمت...</span>
+          <input type="text" id="et-learned" placeholder="Write in English or Arabic..."/>
+        </div>
+        <div class="fill-blank">
+          <b>I am still confused about...</b>
+          <span>ما زلت أشعر بالتشويش حول...</span>
+          <input type="text" id="et-confused" placeholder="I don't fully understand..."/>
+        </div>
+        <div class="fill-blank">
+          <b>Next lesson, I want to focus on...</b>
+          <span>في الحصة القادمة، أريد التركيز على...</span>
+          <input type="text" id="et-next" placeholder="I will work on..."/>
+        </div>
+        <div class="fill-blank">
+          <b>My strategy worked / didn't work because...</b>
+          <span>استراتيجيتي نجحت / لم تنجح لأن...</span>
+          <input type="text" id="et-strategy" placeholder="My strategy..."/>
+        </div>
+        <button class="btn-save" onclick="saveTicket()">🎫 Submit Exit Ticket · تقديم</button>
+      </div>
+
+      <div class="past-tickets">
+        <div style="font-size:0.88rem;font-weight:700;color:var(--green-deep);margin-bottom:10px">
+          Past Tickets · البطاقات السابقة
+        </div>
+        <div id="ticket-list"></div>
+      </div>
+    </div>
+
+    <!-- AI PARTNER -->
+    <div class="screen" id="screen-ai">
+      <div class="section-header">
+        <h2>🤖 AI Reflection Partner</h2>
+        <p>رفيق التفكير الذاتي الذكي</p>
+      </div>
+      <div class="ai-chat">
+        <div class="prompt-chips" id="prompt-chips">
+          <button class="chip" onclick="useChip(this)">I just finished writing ✍️</button>
+          <button class="chip" onclick="useChip(this)">I'm struggling with grammar 😕</button>
+          <button class="chip" onclick="useChip(this)">Help me plan my study 📅</button>
+          <button class="chip" onclick="useChip(this)">Review my strategy 🎯</button>
+          <button class="chip" onclick="useChip(this)">I got my test back 📝</button>
+        </div>
+        <div class="ai-messages" id="ai-messages"></div>
+        <div class="ai-input-row">
+          <input type="text" id="ai-input" placeholder="Ask your reflection partner..." onkeydown="if(event.key==='Enter')sendAI()"/>
+          <button class="ai-send-btn" onclick="sendAI()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERROR AUTOPSY -->
+    <div class="screen" id="screen-autopsy">
+      <div class="section-header">
+        <h2>🔬 Error Autopsy</h2>
+        <p>تشريح الأخطاء وبناء الملف الشخصي</p>
+      </div>
+      <div class="autopsy-form">
+        <h3>Categorize Your Errors</h3>
+        <div class="a-ar">صنّف أخطاءك في العمل الأخير</div>
+        <div class="form-group">
+          <label>Task / Assignment title</label>
+          <input type="text" id="ap-title" placeholder="e.g. Formal Letter — Week 3"/>
+        </div>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--gray-600);margin-bottom:8px">
+          Select error types (select all that apply):
+        </div>
+        <div class="error-categories" id="error-cats">
+          <div class="err-cat" onclick="toggleErrCat(this,'grammar')">
+            <div class="ec-icon">⚙️</div>
+            <div class="ec-label">Grammar</div>
+            <div class="ec-ar">قواعد</div>
+          </div>
+          <div class="err-cat" onclick="toggleErrCat(this,'vocab')">
+            <div class="ec-icon">📚</div>
+            <div class="ec-label">Vocabulary</div>
+            <div class="ec-ar">مفردات</div>
+          </div>
+          <div class="err-cat" onclick="toggleErrCat(this,'coherence')">
+            <div class="ec-icon">🔗</div>
+            <div class="ec-label">Coherence</div>
+            <div class="ec-ar">تماسك</div>
+          </div>
+          <div class="err-cat" onclick="toggleErrCat(this,'task')">
+            <div class="ec-icon">🎯</div>
+            <div class="ec-label">Task Misread</div>
+            <div class="ec-ar">سوء الفهم</div>
+          </div>
+          <div class="err-cat" onclick="toggleErrCat(this,'register')">
+            <div class="ec-icon">🎭</div>
+            <div class="ec-label">Register</div>
+            <div class="ec-ar">أسلوب</div>
+          </div>
+          <div class="err-cat" onclick="toggleErrCat(this,'time')">
+            <div class="ec-icon">⏱️</div>
+            <div class="ec-label">Time Mgmt</div>
+            <div class="ec-ar">إدارة الوقت</div>
+          </div>
+        </div>
+        <div class="question-block">
+          <label>My remediation plan (What will I do differently?)</label>
+          <div class="q-ar">خطة التصحيح — ماذا سأفعل بشكل مختلف؟</div>
+          <textarea id="ap-plan" placeholder="Next time I will... / In order to fix my grammar errors I will..."></textarea>
+        </div>
+        <div class="question-block">
+          <label>Mark this as:</label>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <button class="conf-btn" id="mark-best" onclick="setMark('best')" style="flex:1;padding:10px">⭐ Best Work</button>
+            <button class="conf-btn" id="mark-worst" onclick="setMark('worst')" style="flex:1;padding:10px">📌 Needs Work</button>
+          </div>
+        </div>
+        <button class="btn-save" onclick="saveAutopsy()">🔬 Save Autopsy · حفظ التشريح</button>
+      </div>
+
+      <div style="margin-top:20px">
+        <div style="font-size:0.88rem;font-weight:700;color:var(--green-deep);margin-bottom:10px">
+          📁 Portfolio · الملف الشخصي
+        </div>
+        <div class="portfolio-grid" id="portfolio-grid"></div>
+        <div id="portfolio-empty" class="empty-state">
+          <div class="e-icon">📁</div>
+          <p>No portfolio items yet</p>
+          <p class="e-ar">لا توجد عناصر في الملف بعد</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHER VIEW -->
+    <div class="screen" id="screen-teacher">
+      <div class="section-header">
+        <h2>👩‍🏫 Teacher Dashboard</h2>
+        <p>لوحة تحكم الأستاذ — متابعة التقدم</p>
+      </div>
+      <div class="teacher-stats">
+        <div class="stat-card">
+          <div class="stat-num" id="t-students">0</div>
+          <div class="stat-label">Students</div>
+          <div class="stat-ar">طلاب</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="t-entries">0</div>
+          <div class="stat-label">Entries</div>
+          <div class="stat-ar">تسجيلات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="t-avg">—</div>
+          <div class="stat-label">Avg Conf.</div>
+          <div class="stat-ar">ثقة متوسط</div>
+        </div>
+      </div>
+
+      <div style="font-size:0.88rem;font-weight:700;color:var(--green-deep);margin-bottom:10px">
+        Class Roster · قائمة الفصل
+      </div>
+      <div id="student-roster"></div>
+
+      <div class="divider"></div>
+      <div style="font-size:0.88rem;font-weight:700;color:var(--green-deep);margin-bottom:10px">
+        📊 Exit Ticket Summary · ملخص بطاقات الخروج
+      </div>
+      <div id="teacher-tickets"></div>
+    </div>
+
+  </div><!-- end content -->
+
+  <!-- BOTTOM NAV (student) -->
+  <nav class="bottom-nav" id="student-nav">
+    <button class="nav-item active" onclick="navTo('home')" id="nav-home">
+      <span class="n-icon">🏠</span>
+      <span class="n-label">Home</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navTo('journal')" id="nav-journal">
+      <span class="n-icon">📓</span>
+      <span class="n-label">Journal</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navTo('checklist')" id="nav-checklist">
+      <span class="n-icon">✅</span>
+      <span class="n-label">Monitor</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navTo('ticket')" id="nav-ticket">
+      <span class="n-icon">🎫</span>
+      <span class="n-label">Ticket</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navTo('ai')" id="nav-ai">
+      <span class="n-icon">🤖</span>
+      <span class="n-label">AI</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navTo('autopsy')" id="nav-autopsy">
+      <span class="n-icon">🔬</span>
+      <span class="n-label">Portfolio</span>
+      <div class="nav-dot"></div>
+    </button>
+  </nav>
+
+  <!-- BOTTOM NAV (teacher) -->
+  <nav class="bottom-nav" id="teacher-nav" style="display:none">
+    <button class="nav-item active" onclick="navTo('teacher')" id="nav-teacher">
+      <span class="n-icon">📊</span>
+      <span class="n-label">Dashboard</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navTo('ai')" id="nav-tai">
+      <span class="n-icon">🤖</span>
+      <span class="n-label">AI Tools</span>
+      <div class="nav-dot"></div>
+    </button>
+  </nav>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+//  STATE & STORAGE
+// ═══════════════════════════════════════════
+let currentUser = null;
+let currentRole = 'student';
+let currentPhase = 'before';
+let confValues = { before: 0, after: 0 };
+let selectedErrors = [];
+let currentMark = null;
+
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+  getObj: k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }
+};
+
+// ═══════════════════════════════════════════
+//  CHECKLIST DATA
+// ═══════════════════════════════════════════
+const CHECKLISTS = {
+  reading: [
+    { en: "Did I understand the instructions before starting?", ar: "هل فهمت التعليمات قبل البدء؟" },
+    { en: "Did I predict what the text is about?", ar: "هل توقعت موضوع النص مسبقاً؟" },
+    { en: "Did I read for gist first, then details?", ar: "هل قرأت للفهم العام أولاً ثم التفاصيل؟" },
+    { en: "Did I use context to guess unknown words?", ar: "هل استخدمت السياق لتخمين الكلمات الجديدة؟" },
+    { en: "Did I re-read when I was confused?", ar: "هل أعدت القراءة عندما شعرت بالتشويش؟" },
+    { en: "Did I mark the key information (✓ ? ✗)?", ar: "هل علّمت المعلومات المهمة في النص؟" },
+    { en: "Did I check my answers before submitting?", ar: "هل راجعت إجاباتي قبل التسليم؟" }
+  ],
+  writing: [
+    { en: "Did I plan my writing before I started?", ar: "هل خططت للكتابة قبل البدء؟" },
+    { en: "Did I identify the task type (letter/essay/email)?", ar: "هل حددت نوع المهمة؟" },
+    { en: "Did I use the correct register (formal/informal)?", ar: "هل استخدمت الأسلوب المناسب؟" },
+    { en: "Did I use linking words to connect ideas?", ar: "هل استخدمت روابط لوصل الأفكار؟" },
+    { en: "Did I vary my vocabulary and sentence structure?", ar: "هل نوّعت مفرداتي وتراكيب جملي؟" },
+    { en: "Did I check for grammar errors?", ar: "هل راجعت أخطاء القواعد؟" },
+    { en: "Did I re-read my writing from a reader's perspective?", ar: "هل قرأت كتابتي من منظور القارئ؟" }
+  ]
+};
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash').style.opacity = '0';
+    setTimeout(() => {
+      document.getElementById('splash').style.display = 'none';
+      const saved = localStorage.getItem('metacog_user');
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        startApp();
+      } else {
+        document.getElementById('auth-screen').style.display = 'flex';
+      }
+    }, 500);
+  }, 1800);
+
+  buildChecklists();
+});
+
+function selectRole(role) {
+  currentRole = role;
+  document.getElementById('tab-student').classList.toggle('active', role === 'student');
+  document.getElementById('tab-teacher').classList.toggle('active', role === 'teacher');
+  document.getElementById('level-group').style.display = role === 'student' ? 'block' : 'none';
+  document.getElementById('tarl-group').style.display = role === 'student' ? 'block' : 'none';
+}
+
+function login() {
+  const name = document.getElementById('auth-name').value.trim();
+  if (!name) { showToast('Please enter your name · أدخل اسمك'); return; }
+  currentUser = {
+    name, role: currentRole,
+    level: document.getElementById('auth-level').value,
+    tarl: document.getElementById('auth-tarl').value,
+    id: 'u_' + Date.now()
+  };
+  localStorage.setItem('metacog_user', JSON.stringify(currentUser));
+  // Register in global student list if student
+  if (currentRole === 'student') {
+    const students = DB.get('metacog_students');
+    if (!students.find(s => s.id === currentUser.id)) {
+      students.push(currentUser);
+      DB.set('metacog_students', students);
+    }
+  }
+  document.getElementById('auth-screen').style.display = 'none';
+  startApp();
+}
+
+function logout() {
+  localStorage.removeItem('metacog_user');
+  currentUser = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('auth-name').value = '';
+}
+
+function startApp() {
+  document.getElementById('app').style.display = 'flex';
+  document.getElementById('user-badge').textContent = '👤 ' + currentUser.name.split(' ')[0];
+
+  if (currentUser.role === 'teacher') {
+    document.getElementById('student-nav').style.display = 'none';
+    document.getElementById('teacher-nav').style.display = 'flex';
+    document.getElementById('topbar-subtitle').textContent = 'لوحة تحكم الأستاذ/ة';
+    navTo('teacher');
+    loadTeacherDashboard();
+  } else {
+    document.getElementById('student-nav').style.display = 'flex';
+    document.getElementById('teacher-nav').style.display = 'none';
+    navTo('home');
+    updateDashboardCounts();
+    initAIChat();
+  }
+}
+
+// ═══════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════
+function navTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const screenEl = document.getElementById('screen-' + screen);
+  if (screenEl) screenEl.classList.add('active');
+
+  const navEl = document.getElementById('nav-' + screen);
+  if (navEl) navEl.classList.add('active');
+
+  if (screen === 'journal') renderJournalEntries();
+  if (screen === 'ticket') renderTickets();
+  if (screen === 'autopsy') renderPortfolio();
+  if (screen === 'home') { updateDashboardCounts(); updateWeekStats(); }
+  if (screen === 'teacher') loadTeacherDashboard();
+
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════
+//  JOURNAL
+// ═══════════════════════════════════════════
+function setPhase(phase, btn) {
+  currentPhase = phase;
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  ['before','during','after'].forEach(p => {
+    document.getElementById('phase-' + p).style.display = p === phase ? 'block' : 'none';
+  });
+}
+
+function setConf(type, val, btn) {
+  confValues[type] = val;
+  const container = document.getElementById('conf-' + type);
+  container.querySelectorAll('.conf-btn').forEach((b,i) => {
+    b.className = 'conf-btn';
+    if (i + 1 === val) b.classList.add('selected-' + val);
+  });
+}
+
+function saveJournalEntry(phase) {
+  let entry = { phase, date: new Date().toISOString(), userId: currentUser.id };
+
+  if (phase === 'before') {
+    entry.topic = document.getElementById('j-topic').value.trim();
+    entry.goal = document.getElementById('j-goal').value.trim();
+    entry.prior = document.getElementById('j-prior').value.trim();
+    entry.strategy = document.getElementById('j-strategy').value.trim();
+    entry.conf = confValues.before;
+    if (!entry.topic) { showToast('Add a topic first · أضف الموضوع أولاً'); return; }
+  } else if (phase === 'during') {
+    entry.using = document.getElementById('j-using').value.trim();
+    entry.struggle = document.getElementById('j-struggle').value.trim();
+    entry.change = document.getElementById('j-change').value.trim();
+    if (!entry.using) { showToast('Describe your strategy · صف استراتيجيتك'); return; }
+  } else {
+    entry.reached = document.getElementById('j-reached').value.trim();
+    entry.next = document.getElementById('j-next').value.trim();
+    entry.conf = confValues.after;
+    if (!entry.reached) { showToast('Did you reach your goal? · هل حققت هدفك؟'); return; }
+  }
+
+  const entries = DB.get('metacog_journal');
+  entries.unshift(entry);
+  DB.set('metacog_journal', entries);
+  showToast('✅ Entry saved · تم الحفظ');
+  renderJournalEntries();
+  updateDashboardCounts();
+
+  // Clear fields
+  ['j-topic','j-goal','j-prior','j-strategy','j-using','j-struggle','j-change','j-reached','j-next']
+    .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  confValues = { before: 0, after: 0 };
+}
+
+function renderJournalEntries() {
+  const entries = DB.get('metacog_journal').filter(e => e.userId === currentUser.id);
+  const el = document.getElementById('journal-entries-list');
+  if (!entries.length) {
+    el.innerHTML = '<div class="empty-state"><div class="e-icon">📓</div><p>No journal entries yet</p><p class="e-ar">لا توجد تسجيلات بعد</p></div>';
+    return;
+  }
+  const phaseLabels = { before: '🎯 Before', during: '⚙️ During', after: '💡 After' };
+  el.innerHTML = '<div style="font-size:0.88rem;font-weight:700;color:var(--green-deep);margin-bottom:10px">Recent Entries · التسجيلات الأخيرة</div>' +
+    entries.slice(0,8).map(e => `
+    <div class="entry-card">
+      <div class="entry-meta">
+        <div class="entry-date">${new Date(e.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>
+        <div class="entry-phase">${phaseLabels[e.phase]}</div>
+      </div>
+      <div class="entry-preview">${e.topic||e.using||e.reached||'—'}</div>
+      ${e.conf ? `<div class="entry-conf">Confidence: ${'⭐'.repeat(e.conf)}${'☆'.repeat(5-e.conf)}</div>` : ''}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+//  CHECKLISTS
+// ═══════════════════════════════════════════
+function buildChecklists() {
+  ['reading','writing'].forEach(type => {
+    const container = document.getElementById(type + '-checks');
+    if (!container) return;
+    container.innerHTML = CHECKLISTS[type].map((item, i) => `
+      <div class="check-item">
+        <input type="checkbox" id="${type}-check-${i}" onchange="updateProgress('${type}')"/>
+        <div class="ci-text">
+          <div class="ci-en">${item.en}</div>
+          <div class="ci-ar">${item.ar}</div>
+        </div>
+      </div>`).join('');
+  });
+}
+
+function updateProgress(type) {
+  const total = CHECKLISTS[type].length;
+  const checked = document.querySelectorAll(`#${type}-checks input:checked`).length;
+  const pct = Math.round((checked/total)*100);
+  document.getElementById(type + '-bar').style.width = pct + '%';
+  document.getElementById(type + '-label').textContent = `${checked} / ${total} completed`;
+}
+
+function saveChecklist(type) {
+  const total = CHECKLISTS[type].length;
+  const checked = document.querySelectorAll(`#${type}-checks input:checked`).length;
+  const record = { type, checked, total, date: new Date().toISOString(), userId: currentUser.id };
+  const records = DB.get('metacog_checklists');
+  records.unshift(record);
+  DB.set('metacog_checklists', records);
+  showToast(`✅ ${type} checklist saved — ${checked}/${total}`);
+  updateDashboardCounts();
+}
+
+// ═══════════════════════════════════════════
+//  EXIT TICKETS
+// ═══════════════════════════════════════════
+function saveTicket() {
+  const learned = document.getElementById('et-learned').value.trim();
+  const confused = document.getElementById('et-confused').value.trim();
+  const next = document.getElementById('et-next').value.trim();
+  const strategy = document.getElementById('et-strategy').value.trim();
+  if (!learned) { showToast('What did you learn today? · ماذا تعلمت؟'); return; }
+
+  const ticket = { learned, confused, next, strategy, date: new Date().toISOString(), userId: currentUser.id };
+  const tickets = DB.get('metacog_tickets');
+  tickets.unshift(ticket);
+  DB.set('metacog_tickets', tickets);
+  showToast('🎫 Exit ticket submitted · تم التقديم');
+
+  ['et-learned','et-confused','et-next','et-strategy'].forEach(id => document.getElementById(id).value = '');
+  renderTickets();
+  updateDashboardCounts();
+}
+
+function renderTickets() {
+  const tickets = DB.get('metacog_tickets').filter(t => t.userId === currentUser.id);
+  const el = document.getElementById('ticket-list');
+  if (!tickets.length) {
+    el.innerHTML = '<div class="empty-state"><div class="e-icon">🎫</div><p>No tickets yet</p><p class="e-ar">لا توجد بطاقات بعد</p></div>';
+    return;
+  }
+  el.innerHTML = tickets.slice(0,6).map(t => `
+    <div class="past-ticket-item" onclick="showTicketModal(${JSON.stringify(t).replace(/"/g,'&quot;')})">
+      <div class="pti-header">
+        <div class="pti-date">${new Date(t.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</div>
+      </div>
+      <div class="pti-lesson">"${t.learned.substring(0,60)}${t.learned.length>60?'...':''}"</div>
+    </div>`).join('');
+}
+
+function showTicketModal(ticket) {
+  showToast('📋 ' + ticket.learned.substring(0,40));
+}
+
+// ═══════════════════════════════════════════
+//  AI REFLECTION PARTNER
+// ═══════════════════════════════════════════
+function initAIChat() {
+  const msgs = document.getElementById('ai-messages');
+  if (msgs && !msgs.innerHTML) {
+    const name = currentUser.name.split(' ')[0];
+    addBotMessage(`Hello ${name}! 👋 I'm your metacognitive reflection partner.\n\nI'm here to help you think about *how* you learn, not just *what* you learn. You can tell me about a task you just completed, ask for learning strategies, or reflect on your progress.\n\nمرحباً! أنا رفيقك في التفكير الذاتي. أخبرني بما تعلمته اليوم 🎯`);
+  }
+}
+
+function useChip(btn) {
+  document.getElementById('ai-input').value = btn.textContent.replace(/[✍️😕📅🎯📝]/g,'').trim();
+  document.getElementById('ai-input').focus();
+}
+
+async function sendAI() {
+  const input = document.getElementById('ai-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  addUserMessage(msg);
+
+  // Build context from user's data
+  const journals = DB.get('metacog_journal').filter(e => e.userId === currentUser.id).slice(0,3);
+  const tickets = DB.get('metacog_tickets').filter(t => t.userId === currentUser.id).slice(0,2);
+  const userCtx = `Student: ${currentUser.name}, Level: ${currentUser.level}, TaRL: ${currentUser.tarl}.
+Recent journal entries: ${JSON.stringify(journals)}.
+Recent exit tickets: ${JSON.stringify(tickets)}.`;
+
+  const loadingId = addLoadingMessage();
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are MetaCog, a warm and encouraging metacognitive reflection partner for Moroccan EFL high school students in Pioneer Schools. Your role is to help students develop Self-Regulated Learning (SRL) skills based on Zimmerman's model (Forethought → Performance → Self-Reflection).
+
+CONTEXT ABOUT THIS STUDENT: ${userCtx}
+
+YOUR APPROACH:
+- Ask reflective questions about their learning process, not just the content
+- Reference the 3 SRL phases: planning (before), monitoring (during), reflecting (after)
+- Suggest specific metacognitive strategies relevant to EFL (English as Foreign Language)
+- Be culturally aware — many students speak Arabic/Darija/French alongside English
+- Keep responses concise and mobile-friendly (under 200 words)
+- Occasionally respond with a key phrase in Arabic to be inclusive
+- Reference their actual journal/ticket data when relevant
+- Focus on GROWTH MINDSET: errors are data, not failure
+- Never do the work FOR them — ask questions that make them think
+
+MOROCCAN EFL CONTEXT: Students prepare for BAC exams covering writing (formal letters, essays, emails), grammar, reading comprehension, and listening. They often struggle with register, coherence, and time management.`,
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+    const data = await response.json();
+    removeLoadingMessage(loadingId);
+    const text = data.content?.map(c => c.text || '').join('') || 'I could not respond right now. Please try again.';
+    addBotMessage(text);
+  } catch (err) {
+    removeLoadingMessage(loadingId);
+    addBotMessage("I'm having trouble connecting right now 🔌. Try again when you have internet access.\n\nلا يوجد اتصال بالإنترنت حالياً.");
+  }
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('ai-messages');
+  const div = document.createElement('div');
+  div.className = 'ai-msg user';
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addBotMessage(text) {
+  const msgs = document.getElementById('ai-messages');
+  const div = document.createElement('div');
+  div.className = 'ai-msg bot';
+  div.innerHTML = `<div class="bot-label">🧠 MetaCog</div>${text.replace(/\n/g,'<br/>').replace(/\*(.*?)\*/g,'<strong>$1</strong>')}`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+let loadingCounter = 0;
+function addLoadingMessage() {
+  const id = 'loading-' + (++loadingCounter);
+  const msgs = document.getElementById('ai-messages');
+  const div = document.createElement('div');
+  div.className = 'ai-msg bot loading';
+  div.id = id;
+  div.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return id;
+}
+
+function removeLoadingMessage(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+// ═══════════════════════════════════════════
+//  ERROR AUTOPSY
+// ═══════════════════════════════════════════
+function toggleErrCat(el, cat) {
+  el.classList.toggle('selected');
+  if (el.classList.contains('selected')) {
+    if (!selectedErrors.includes(cat)) selectedErrors.push(cat);
+  } else {
+    selectedErrors = selectedErrors.filter(e => e !== cat);
+  }
+}
+
+function setMark(type) {
+  currentMark = type;
+  document.getElementById('mark-best').className = 'conf-btn' + (type === 'best' ? ' selected-4' : '');
+  document.getElementById('mark-worst').className = 'conf-btn' + (type === 'worst' ? ' selected-1' : '');
+}
+
+function saveAutopsy() {
+  const title = document.getElementById('ap-title').value.trim();
+  const plan = document.getElementById('ap-plan').value.trim();
+  if (!title) { showToast('Add a task title · أضف عنوان المهمة'); return; }
+  if (!selectedErrors.length) { showToast('Select at least one error type · اختر نوع خطأ'); return; }
+
+  const record = {
+    title, plan,
+    errors: [...selectedErrors],
+    mark: currentMark,
+    date: new Date().toISOString(),
+    userId: currentUser.id
+  };
+  const records = DB.get('metacog_autopsy');
+  records.unshift(record);
+  DB.set('metacog_autopsy', records);
+  showToast('🔬 Autopsy saved · تم حفظ التشريح');
+
+  document.getElementById('ap-title').value = '';
+  document.getElementById('ap-plan').value = '';
+  selectedErrors = [];
+  currentMark = null;
+  document.querySelectorAll('.err-cat').forEach(e => e.classList.remove('selected'));
+  setMark(null);
+  renderPortfolio();
+  updateDashboardCounts();
+}
+
+function renderPortfolio() {
+  const records = DB.get('metacog_autopsy').filter(r => r.userId === currentUser.id);
+  const grid = document.getElementById('portfolio-grid');
+  const empty = document.getElementById('portfolio-empty');
+
+  if (!records.length) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  const errorIcons = { grammar:'⚙️', vocab:'📚', coherence:'🔗', task:'🎯', register:'🎭', time:'⏱️' };
+  grid.innerHTML = records.slice(0,8).map(r => `
+    <div class="portfolio-item">
+      <div class="pi-label ${r.mark==='best'?'best':'worst'}">${r.mark==='best'?'⭐ Best Work':'📌 Needs Work'}</div>
+      <div class="pi-title">${r.title}</div>
+      <div style="font-size:0.72rem;color:var(--gray-400);margin-top:4px">${r.errors.map(e=>errorIcons[e]||'•').join(' ')}</div>
+      <div class="pi-date">${new Date(r.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+//  TEACHER DASHBOARD
+// ═══════════════════════════════════════════
+function loadTeacherDashboard() {
+  const students = DB.get('metacog_students');
+  const allJournals = DB.get('metacog_journal');
+  const allTickets = DB.get('metacog_tickets');
+
+  document.getElementById('t-students').textContent = students.length;
+  document.getElementById('t-entries').textContent = allJournals.length;
+
+  const confEntries = allJournals.filter(e => e.conf > 0);
+  const avg = confEntries.length
+    ? (confEntries.reduce((s,e) => s + e.conf, 0) / confEntries.length).toFixed(1)
+    : '—';
+  document.getElementById('t-avg').textContent = avg;
+
+  // Roster
+  const roster = document.getElementById('student-roster');
+  if (!students.length) {
+    roster.innerHTML = '<div class="empty-state"><div class="e-icon">👥</div><p>No students registered yet</p><p class="e-ar">لم يسجّل أي طالب بعد</p></div>';
+  } else {
+    roster.innerHTML = students.map(s => {
+      const entries = allJournals.filter(e => e.userId === s.id);
+      const confAvg = entries.filter(e=>e.conf>0).length
+        ? (entries.filter(e=>e.conf>0).reduce((a,b)=>a+b.conf,0)/entries.filter(e=>e.conf>0).length).toFixed(1)
+        : 0;
+      const srlLevel = entries.length >= 5 ? 'high' : entries.length >= 2 ? 'mid' : 'low';
+      const srlLabels = { high:'Active SRL', mid:'Developing', low:'Needs Support' };
+      return `
+      <div class="student-row">
+        <div class="student-avatar">${s.name.substring(0,2).toUpperCase()}</div>
+        <div class="student-info">
+          <div class="s-name">${s.name}</div>
+          <div class="s-level">${s.tarl||'—'} · ${s.level||'—'}</div>
+        </div>
+        <div class="student-srl">
+          <div class="srl-badge ${srlLevel}">${srlLabels[srlLevel]}</div>
+          <div class="srl-entries">${entries.length} entries · conf: ${confAvg||'—'}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Ticket summary
+  const tTickets = document.getElementById('teacher-tickets');
+  if (!allTickets.length) {
+    tTickets.innerHTML = '<div class="empty-state"><div class="e-icon">🎫</div><p>No exit tickets submitted</p></div>';
+  } else {
+    tTickets.innerHTML = allTickets.slice(0,5).map(t => {
+      const student = students.find(s => s.id === t.userId);
+      return `
+      <div class="past-ticket-item" style="border-left-color:var(--green-soft)">
+        <div class="pti-header">
+          <div class="pti-date">${student?student.name:'Unknown'}</div>
+          <div class="pti-date">${new Date(t.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div>
+        </div>
+        <div class="pti-lesson">Learned: "${t.learned.substring(0,50)}..."</div>
+        ${t.confused?`<div style="font-size:0.75rem;color:var(--red);margin-top:4px">⚠️ Confused: ${t.confused.substring(0,40)}</div>`:''}
+      </div>`;
+    }).join('');
+  }
+}
+
+// ═══════════════════════════════════════════
+//  DASHBOARD COUNTS
+// ═══════════════════════════════════════════
+function updateDashboardCounts() {
+  if (!currentUser) return;
+  const j = DB.get('metacog_journal').filter(e=>e.userId===currentUser.id).length;
+  const c = DB.get('metacog_checklists').filter(e=>e.userId===currentUser.id).length;
+  const t = DB.get('metacog_tickets').filter(e=>e.userId===currentUser.id).length;
+  const p = DB.get('metacog_autopsy').filter(e=>e.userId===currentUser.id).length;
+  if (document.getElementById('count-journal')) document.getElementById('count-journal').textContent = j;
+  if (document.getElementById('count-check')) document.getElementById('count-check').textContent = c;
+  if (document.getElementById('count-ticket')) document.getElementById('count-ticket').textContent = t;
+  if (document.getElementById('count-port')) document.getElementById('count-port').textContent = p;
+  updateWeekStats();
+}
+
+function updateWeekStats() {
+  if (!currentUser) return;
+  const weekAgo = new Date(Date.now() - 7*24*60*60*1000).toISOString();
+  const journals = DB.get('metacog_journal').filter(e => e.userId===currentUser.id && e.date > weekAgo);
+  const before = journals.filter(e=>e.phase==='before').length;
+  const during = journals.filter(e=>e.phase==='during').length;
+  const after  = journals.filter(e=>e.phase==='after').length;
+  if (document.getElementById('w-before')) {
+    document.getElementById('w-before').textContent = before;
+    document.getElementById('w-during').textContent = during;
+    document.getElementById('w-after').textContent = after;
+  }
+  // Greeting
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
+  const name = currentUser.name.split(' ')[0];
+  if (document.getElementById('home-greeting'))
+    document.getElementById('home-greeting').textContent = `${greet}, ${name} 👋`;
+}
+
+// ═══════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════
+//  SERVICE WORKER REGISTRATION
+// ═══════════════════════════════════════════
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('./sw.js');
+      console.log('[MetaCog] SW registered:', reg.scope);
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            const banner = document.getElementById('update-banner');
+            if (banner) {
+              banner.style.display = 'block';
+              banner.onclick = () => { newWorker.postMessage({ type: 'SKIP_WAITING' }); location.reload(); };
+            }
+          }
+        });
+      });
+    } catch(err) { console.warn('[MetaCog] SW failed:', err); }
+  });
+}
+
+// ═══════════════════════════════════════════
+//  PWA INSTALL PROMPT
+// ═══════════════════════════════════════════
+let deferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (!localStorage.getItem('metacog_install_dismissed') &&
+      !window.matchMedia('(display-mode: standalone)').matches) {
+    setTimeout(() => {
+      const b = document.getElementById('install-banner');
+      if (b) b.style.display = 'flex';
+    }, 3000);
+  }
+});
+
+function installApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(r => {
+    deferredInstallPrompt = null;
+    dismissInstallBanner();
+    if (r.outcome === 'accepted') showToast('✅ MetaCog installed! · تم التثبيت');
+  });
+}
+
+function dismissInstallBanner() {
+  const b = document.getElementById('install-banner');
+  if (b) b.style.display = 'none';
+  localStorage.setItem('metacog_install_dismissed', '1');
+}
+
+window.addEventListener('appinstalled', () => {
+  dismissInstallBanner();
+  showToast('🎉 App installed · تم تثبيت التطبيق!');
+});
+
+// ═══════════════════════════════════════════
+//  ONLINE / OFFLINE DETECTION
+// ═══════════════════════════════════════════
+function updateOnlineStatus() {
+  const badge = document.getElementById('offline-badge');
+  if (!badge) return;
+  if (!navigator.onLine) {
+    badge.style.display = 'block';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+window.addEventListener('online',  updateOnlineStatus);
+window.addEventListener('offline', () => {
+  updateOnlineStatus();
+  showToast('📵 Offline — data saved locally · وضع عدم الاتصال');
+});
+</script>
+
+<!-- ═══ INSTALL BANNER ═══ -->
+<div id="install-banner" style="display:none;position:fixed;bottom:80px;left:12px;right:12px;background:#1B4332;border-radius:14px;padding:14px 16px;align-items:center;gap:12px;box-shadow:0 8px 40px rgba(27,67,50,0.25);z-index:300;">
+  <div style="font-size:28px;flex-shrink:0">📲</div>
+  <div style="flex:1">
+    <div style="color:#fff;font-size:0.88rem;font-weight:700;margin-bottom:2px">Install MetaCog App</div>
+    <div style="font-family:'Tajawal',sans-serif;color:#74C69D;font-size:0.75rem">ثبّت التطبيق على هاتفك — يعمل بدون إنترنت</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-shrink:0">
+    <button onclick="installApp()" style="background:#D4A017;color:#1B4332;border:none;border-radius:8px;padding:8px 14px;font-size:0.82rem;font-weight:700;cursor:pointer">Install</button>
+    <button onclick="dismissInstallBanner()" style="background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:8px;padding:8px 10px;font-size:0.82rem;cursor:pointer">✕</button>
+  </div>
+</div>
+
+<!-- ═══ OFFLINE BADGE ═══ -->
+<div id="offline-badge" style="display:none;position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#D97706;color:white;padding:5px 16px;border-radius:14px;font-size:0.75rem;font-weight:600;z-index:200;white-space:nowrap">📵 Offline · وضع عدم الاتصال</div>
+
+<!-- ═══ UPDATE BANNER ═══ -->
+<div id="update-banner" style="display:none;position:fixed;top:0;left:0;right:0;background:#1D4ED8;color:white;text-align:center;padding:10px;font-size:0.82rem;font-weight:600;cursor:pointer;z-index:999">🔄 New update available — tap to refresh · انقر للتحديث</div>
+
+</body>
+</html>

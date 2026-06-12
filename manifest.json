@@ -1,0 +1,76 @@
+{
+  "name": "MetaCog — EFL Pioneer Schools",
+  "short_name": "MetaCog",
+  "description": "مرافق التفكير الذاتي للمتعلم — Self-Regulated Learning for Moroccan EFL Students",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1B4332",
+  "theme_color": "#1B4332",
+  "orientation": "portrait",
+  "lang": "ar",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/home.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Home Dashboard"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Learning Journal",
+      "short_name": "Journal",
+      "description": "Open your SRL learning journal",
+      "url": "./index.html#journal",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Exit Ticket",
+      "short_name": "Ticket",
+      "description": "Submit today's exit ticket",
+      "url": "./index.html#ticket",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "AI Partner",
+      "short_name": "AI",
+      "description": "Talk to your reflection partner",
+      "url": "./index.html#ai",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ]
+}
